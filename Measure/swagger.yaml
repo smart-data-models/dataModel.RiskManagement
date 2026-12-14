@@ -1,52 +1,83 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Measure: 
-      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Measure/model.yaml#/Measure"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RiskManagement/Measure/swagger.yaml
 info:
-  description:  |
-    Specific measure translated into actions to be performed into the different systems
   title: Measure
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Measure
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Measure/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Measure/examples/example-normalized.jsonld"
+  description: Specific measure translated into actions to be performed into the different systems
+  version: 0.0.1
+externalDocs:
+  description: Measure data model
+  url: https://github.com/smart-data-models/dataModel.RiskManagement/tree/master/Measure
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMeasureEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Measure
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Measure'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Measure/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Measure:01
+                    type: Measure
+                    action:
+                    - id: urn:ngsi-ld:Pump:01
+                      value: SIGNAL REBOOT
+                    description: Reboot the pumps
+                    name: Measure 01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Measure/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Measure:01
+                    type: Measure
+                    action:
+                      type: Property
+                      value:
+                      - '@id': urn:ngsi-ld:Pump:01
+                        '@value': SIGNAL REBOOT
+                    description:
+                      type: Property
+                      value: Reboot the pumps
+                    name:
+                      type: Property
+                      value: Measure 01
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+components:
+  schemas:
+    Measure:
+      $ref: https://smart-data-models.github.io/dataModel.RiskManagement/Measure/model.yaml#/Measure

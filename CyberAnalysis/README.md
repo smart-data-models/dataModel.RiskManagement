@@ -7,7 +7,7 @@ Version: 0.0.1
 Entity that represents analysis performed by digital tools to detect for example, network traffic anomalies
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.RiskManagement/blob/master/CyberAnalysis/doc/spec.md)
 

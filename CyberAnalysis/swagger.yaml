@@ -1,52 +1,95 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CyberAnalysis: 
-      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/model.yaml#/CyberAnalysis"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/swagger.yaml
 info:
-  description:  |
-    Entity that represents analysis performed by digital tools to detect for example, network traffic anomalies
   title: CyberAnalysis
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CyberAnalysis
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/examples/example-normalized.jsonld"
+  description: Entity that represents analysis performed by digital tools to detect for example, network traffic anomalies
+  version: 0.0.1
+externalDocs:
+  description: CyberAnalysis data model
+  url: https://github.com/smart-data-models/dataModel.RiskManagement/tree/master/CyberAnalysis
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCyberAnalysisEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CyberAnalysis
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CyberAnalysis'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CyberAnalysis:01
+                    type: CyberAnalysis
+                    affects:
+                    - urn:ngsi-ld:Asset:01
+                    analysisType: CyberAnalysis-AnomalyDetector
+                    generate:
+                    - urn:ngsi-ld:NetworkServiceAlert:01
+                    validFrom: '2021-02-18T12:00:00Z'
+                    validTo: '2021-02-19T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CyberAnalysis:01
+                    type: CyberAnalysis
+                    affects:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Asset:01
+                    analysisType:
+                      type: Property
+                      value: CyberAnalysis-AnomalyDetector
+                    generate:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:NetworkServiceAlert:01
+                    validFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    validTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+components:
+  schemas:
+    CyberAnalysis:
+      $ref: https://smart-data-models.github.io/dataModel.RiskManagement/CyberAnalysis/model.yaml#/CyberAnalysis

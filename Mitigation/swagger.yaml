@@ -1,52 +1,137 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Mitigation: 
-      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/model.yaml#/Mitigation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/swagger.yaml
 info:
-  description:  |
-    The mitigation of consequences reduces the risk after an event has occurred. Therefore, this risk reduction measure is not suitable for the reduction of the likelihood of events but for the reduction of the negative consequences. Examples for consequence mitigation measures could be e.g. the construction of connection pipes to the neighbor water supplier(s) to get water from them in case of a breakdown of the own water supply, the construction of wells for an emergency supply or signing of contracts with organizations providing small mobile emergency water treatment plants.
   title: Mitigation
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Mitigation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/examples/example-normalized.jsonld"
+  description: The mitigation of consequences reduces the risk after an event has occurred. Therefore, this risk reduction measure is not suitable for the reduction of the likelihood of events but for the reduction of the negative consequences. Examples for consequence mitigation measures could be e.g. the construction of connection pipes to the neighbor water supplier(s) to get water from them in case of a breakdown of the own water supply, the construction of wells for an emergency supply or signing of contracts with organizations providing small mobile emergency water treatment plants.
+  version: 0.0.2
+externalDocs:
+  description: Mitigation data model
+  url: https://github.com/smart-data-models/dataModel.RiskManagement/tree/master/Mitigation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getMitigationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Mitigation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Mitigation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Mitigation:01
+                    type: Mitigation
+                    affects:
+                    - urn:ngsi-ld:ServiceGISData:01
+                    apply:
+                    - urn:ngsi-ld:Measure:01
+                    consequence: reputation
+                    description: Mitigation01 Corresponds to reboot the pump
+                    event: interruption
+                    likelihood: 0.5
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 23.6627
+                          - 41.88768
+                        - - 25.85598
+                          - 43.38622
+                        - - 23.4899
+                          - 43.78691
+                        - - 22.35609
+                          - 42.28869
+                        - - 23.6627
+                          - 41.88769
+                    threat: physical
+                    validFrom: '2021-02-18T12:00:00Z'
+                    validTo: '2021-02-18T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Mitigation:01
+                    type: Mitigation
+                    affects:
+                      type: Relationship
+                      value: urn:ngsi-ld:ServiceGISData:01
+                    apply:
+                      type: Relationship
+                      value: urn:ngsi-ld:Measure:01
+                    consequence:
+                      type: Property
+                      value: reputation
+                    description:
+                      type: Property
+                      value: Mitigation01 Corresponds to reboot the pump
+                    event:
+                      type: Property
+                      value: interruption
+                    likelihood:
+                      type: Property
+                      value: 0.5
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 23.6627
+                            - 41.88768
+                          - - 25.85598
+                            - 43.38622
+                          - - 23.4899
+                            - 43.78691
+                          - - 22.35609
+                            - 42.28869
+                          - - 23.6627
+                            - 41.88769
+                    threat:
+                      type: Property
+                      value: physical
+                    validFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    validTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+components:
+  schemas:
+    Mitigation:
+      $ref: https://smart-data-models.github.io/dataModel.RiskManagement/Mitigation/model.yaml#/Mitigation

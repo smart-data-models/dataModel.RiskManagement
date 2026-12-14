@@ -1,52 +1,159 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Risk: 
-      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Risk/model.yaml#/Risk"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RiskManagement/Risk/swagger.yaml
 info:
-  description:  |
-    Effect of uncertainty on objectives. An effect is a deviation from the expected—positive and/or negative. Objectives can have different aspects (such as financial, health and safety, and environmental goals) and can apply at different levels (such as strategic, organization-wide, project, product and process). Risk is often characterized by reference to potential events and consequences, or a combination of these. Risk is often expressed in terms of a combination of the consequences of an event (including changes in circumstances) and the associated likelihood of occurrence. Uncertainty is the state, even partial, of deficiency of information related to, understanding or knowledge of, an event, its consequence, or likelihood.
   title: Risk
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Risk
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Risk/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/Risk/examples/example-normalized.jsonld"
+  description: Effect of uncertainty on objectives. An effect is a deviation from the expected—positive and/or negative. Objectives can have different aspects (such as financial, health and safety, and environmental goals) and can apply at different levels (such as strategic, organization-wide, project, product and process). Risk is often characterized by reference to potential events and consequences, or a combination of these. Risk is often expressed in terms of a combination of the consequences of an event (including changes in circumstances) and the associated likelihood of occurrence. Uncertainty is the state, even partial, of deficiency of information related to, understanding or knowledge of, an event, its consequence, or likelihood.
+  version: 0.0.2
+externalDocs:
+  description: Risk data model
+  url: https://github.com/smart-data-models/dataModel.RiskManagement/tree/master/Risk
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRiskEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Risk
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Risk'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Risk/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Risk:01
+                    type: Risk
+                    affects:
+                    - urn:ngsi-ld:ServiceGISData:01
+                    consequence: reputation
+                    description: Risk01 Corresponds to a failure in the Pumps of the water infraestructure
+                    event: interruption
+                    isOutputOf:
+                    - urn:ngsi-ld:EOGeoDataLayer:01
+                    - urn:ngsi-ld:EOGeoDataLayer:01
+                    linkTo:
+                    - urn:ngsi-ld:Risk:02
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 23.6627
+                          - 41.88768
+                        - - 25.85598
+                          - 43.38622
+                        - - 23.4899
+                          - 43.78691
+                        - - 22.35609
+                          - 42.28869
+                        - - 23.6627
+                          - 41.88769
+                    mitigatedBy:
+                    - urn:ngsi-ld:Mitigation:01
+                    severity: MEDIUM
+                    sourceRisk:
+                    - urn:ngsi-ld:Attacker:01
+                    threat: physical
+                    validFrom: '2021-02-18T12:00:00Z'
+                    validTo: '2021-02-18T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/Risk/examples/example-normalized.jsonld'
+                  value:
+                  - '@id': urn:ngsi-ld:Risk:01
+                    '@type': Risk
+                    affects:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:ServiceGISData:01
+                    consequence:
+                      type: Property
+                      value: Reputation
+                    description:
+                      type: Property
+                      value: Risk01 Corresponds to a failure in the Pumps of the water infraestructure
+                    event:
+                      type: Property
+                      value: interruption
+                    isOutputOf:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:EOGeoDataLayer:01
+                      - urn:ngsi-ld:EOGeoDataLayer:01
+                    linkTo:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:Risk:02
+                    location:
+                      '@type': GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 23.6627
+                            - 41.88768
+                          - - 25.85598
+                            - 43.38622
+                          - - 23.4899
+                            - 43.78691
+                          - - 22.35609
+                            - 42.28869
+                          - - 23.6627
+                            - 41.88769
+                    mitigatedBy:
+                      type: Relationship
+                      value:
+                      - urn:ngsi-ld:Mitigation:01
+                    severity:
+                      type: Property
+                      value: MEDIUM
+                    sourceRisk:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Attacker:01
+                    threat:
+                      type: Property
+                      value: physical
+                    validFrom:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    validTo:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-02-18T12:00:00Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+components:
+  schemas:
+    Risk:
+      $ref: https://smart-data-models.github.io/dataModel.RiskManagement/Risk/model.yaml#/Risk
