@@ -1,52 +1,115 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    GISData: 
-      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/GISData/model.yaml#/GISData"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.RiskManagement/GISData/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of generic GISData made for the Risk Assessment domain.
   title: GISData
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - GISData
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/GISData/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.RiskManagement/GISData/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of generic GISData made for the Risk Assessment domain.
+  version: 0.0.1
+externalDocs:
+  description: GISData data model
+  url: https://github.com/smart-data-models/dataModel.RiskManagement/tree/master/GISData
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getGISDataEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - GISData
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/GISData'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/GISData/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GISData:01
+                    type: GISData
+                    analyzedAt: '2021-02-01T10:00:00.000'
+                    dataProvider: aqua3S/CERTH
+                    identifiesVulnerability: urn:ngsi-ld:Vulnerability:01
+                    isMappedBy:
+                    - urn:ngsi-ld:EOGeoDataLayer:07
+                    - urn:ngsi-ld:EOGeoDataLayer:08
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 23.6627
+                          - 41.88768
+                        - - 25.85598
+                          - 43.38622
+                        - - 23.4899
+                          - 43.78691
+                        - - 22.35609
+                          - 42.28869
+                        - - 23.6627
+                          - 41.88769
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.RiskManagement/GISData/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:GISData:01
+                    type: GISData
+                    analyzedAt:
+                      type: Property
+                      value: '2021-02-01T10:00:00.000'
+                    dataProvider:
+                      type: Property
+                      value: aqua3S/CERTH
+                    identifiesVulnerability:
+                      type: Relationship
+                      object: urn:ngsi-ld:Vulnerability:01
+                    isMappedBy:
+                      type: Relationship
+                      value:
+                      - urn:ngisi-ld:EOGeoDataLayer:07
+                      - urn:ngsi-ld:EOGeoDataLayer:08
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 23.6627
+                            - 41.88768
+                          - - 25.85598
+                            - 43.38622
+                          - - 23.4899
+                            - 43.78691
+                          - - 22.35609
+                            - 42.28869
+                          - - 23.6627
+                            - 41.88769
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.RiskManagement/master/context.jsonld
+components:
+  schemas:
+    GISData:
+      $ref: https://smart-data-models.github.io/dataModel.RiskManagement/GISData/model.yaml#/GISData
